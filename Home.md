@@ -1,4 +1,4 @@
-Welcome to the SI699_hotel_price_prediction wiki!
+                             # Welcome to the SI699_hotel_price_prediction wiki!
 # Ideation
 
 # Data collection
