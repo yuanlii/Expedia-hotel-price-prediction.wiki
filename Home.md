@@ -110,7 +110,103 @@ Predict price based on room and date is more feasible
 
 So we decide to use **Expedia dataset**
 
+# **1st** round: Evaluation pipeline setup 
+**Data Split**
+1. Separate dataset manually (0.64：0.16： 0.2)
+2. Separate dataset using time series cross-validation
 
+**Features selection method**
+* Lasso regression
+Extract numeric features in dataset
+log transform the skewed numeric data
+handle NA values: using column means to replace NA values
+normalize and standardize data  (Robust Scaler, Standard Scaler) 
+_(need to insert the result pictures here)_
+
+**Features analysis by type**
+Total: 49 features
+Types: 
+* 6 Categorical features (srch_id, site_id, visitor_location_country_id…)
+* 39 Numerical features (prop_starrating, prop_review_score, prop_location_score1...)
+* 3 Boolean features (prop_brand_bool, srch_saturday_night_bool, random_bool)
+* Feature “date” -->split to week or day of week
+
+1. Numerical Features
+39 in total
+27 features: more than half Nan value (remove)
+12 features: calculate the correlation coefficients with target individually
+
+High correlation coefficient features: 7 features (prop_starrating, prop_review_score, prop_location_score1, prop_log_historical_price, srch_adults_count, srch_room_count, orig_destination_distance)
+
+Low correlation coefficient features: 5 features (prop_location_score2, promotion_flag, srch_length_of_stay, srch_booking_window, srch_children_count)
+
+_(need to insert picture here)_
+2. Categorical & Boolean features
+Use Chi-square test to measure importance of categorical & Boolean features
+P < 0.05: feature is important for prediction
+(Categorical features): srch_id, site_id, visitor_location_country_id, prop_country_id, prop_id, srch_destination_id
+(Boolean features): prop_brand_bool, srch_saturday_night_bool, random_bool, promotion_flag
+
+_Conclusion_
+Features that indicate strong correlation with “price”:
+* Numeric Features
+prop_starrating, prop_review_score, prop_location_score1, prop_log_historical_price, srch_adults_count, srch_room_count, orig_destination_distance
+* Categorical Features
+srch_id, site_id, visitor_location_country_id, prop_country_id, prop_id, srch_destination_id
+prop_brand_bool, srch_saturday_night_bool, random_bool, promotion_flag
+
+3. Handle NA values
+* Create binary columns as “indicators”  
+* Use median values to replace NA values
+
+_(need to insert the pictures)_
+* Only feed into important numeric features:
+training RMSE: 4809.81
+test RMSE: 2720.88
+* Only feed into important categorical features:
+training RMSE: 4802.44
+test RMSE: 2738.13
+
+## Modeling Explore
+* Non-linear approaches
+Since linear regression methods have not performed well, which underfit our dataset, so we tried some non-linear methods to fit the data.
+Gradient Boosted Decision Trees (GBDT):
+Implemented using sklean XGBoost
+Get feature importance: prop_country_id, prop_historical_price, prop_review_score, prop_id, srch_booking_windows, etc.  (ranked in descending order by importance) 
+_(need to insert the picture)_
+
+**Variables of training data**
+categorical binary variables:  200
+categorical non-binary variables:  8
+continuous variables:  28
+Since most variables exist in our training dataset are categorical variables, so we tried implementing “autoencoder” to handle our categorical variables. It is a non-linear method to reduce dimensions.
+
+The matrix of modeling explore result:
+_(need to insert the pictures)_
+
+There are two approaches in general in addressing the problem.
+
+Feature engineering + regression modeling 
+  Improve feature selection:
+    consider adding more features based on domain knowledge, e.g. variance of transaction amount in a day (Need more exploration)
+    Continue work on non-linear modeling
+    Hyperparameter tuning
+
+Deep learning
+  Advantage: avoid complicated feature engineering
+  Modeling methods:
+    Seq2seq
+    Autoencoder (handling categorical variable) + LSTM(handling sequence variable)
+
+
+
+**Baseline and evaluation**
+* Lasso regression: 
+Training accuracy: 0.435
+* Ridge regression:
+Ridge can get a minimum RMSE = 0.0147
+Training accuracy: 0.437
+_(need to insert pictures here)_
 
 # Data analysis
 
