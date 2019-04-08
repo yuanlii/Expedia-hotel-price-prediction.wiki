@@ -102,6 +102,16 @@ date_time, prop_log_historical_price, price_usd
 'price', 'weekly_price', 'monthly_price', 'security_deposit', 'cleaning_fee', 'guests_included', 'extra_people', 'minimum_nights', 'maximum_nights', 'calendar_updated', 'has_availability', ‘date’, ‘available’, ‘price’
  Data collection
 
+**Dataset selection rationale**
+No enough users information
+Room features available
+Date and price data available
+Predict price based on room and date is more feasible
+
+So we decide to use **Expedia dataset**
+
+
+
 # Data analysis
 
 # Training and test datasets separation
@@ -113,3 +123,28 @@ date_time, prop_log_historical_price, price_usd
 # Weekly progress
 
 # Conclusion and future work
+
+# Literature Review
+1. Airbnb room rate prediction
+* KNN algorithm applied
+* Find a few listings that are similar to target
+* Average the listed price for the ones most similar to target 
+* Set listing price of target to this calculated average price
+Reference: [Machine Learning Predicting Airbnb Prices](https://www.dataquest.io/blog/machine-learning-tutorial/)
+
+2. collaborative filtering (CF) or content-based filtering (CBF)
+Use Expedia search data to represent user data 
+combine collaborative filtering (CF) with content-based (CBF) method to overcome sparsity issue
+
+Reference: Zhang, K., Wang, K., Wang, X., Jin, C., & Zhou, A. (2015). Hotel recommendation based on user preference analysis. 2015 31st IEEE International Conference on Data Engineering Workshops, 134-138.
+
+3. Predict linkages of “search” and “property”      				      
+Build graph between “search” and “hotel property” 
+Classify ‘Search - Property’ pair
+Predict ‘Search - Property’ linkage
+(*Expedia data already had “search” and “property” data)
+Reference: Fang, Z., Yang, Z., & Zhang, Y. (2015). Collaborative Embedding Features and Diversified Ensemble for E-Commerce Repeat Buyer Prediction.
+
+4. Social popularity to predict hotel prices 
+Reference: Bollen, Johan et al. “Twitter mood predicts the stock market.” J. Comput. Science 2 (2011): 1-8.
+Process:  need to get social popularity data (one possible data source:[Google popularity search](https://trends.google.com/trends/explore?date=2008-01-01%202008-12-31&geo=US&q=beijing))
