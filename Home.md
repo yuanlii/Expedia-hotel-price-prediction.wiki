@@ -208,6 +208,11 @@ Ridge can get a minimum RMSE = 0.0147
 Training accuracy: 0.437
 _(need to insert pictures here)_
 
+# **2nd** round: Evaluation pipeline setup 
+**Features analysis by attributes**
+
+
+
 # Data analysis
 
 # Training and test datasets separation
