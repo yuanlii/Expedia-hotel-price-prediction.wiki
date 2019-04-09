@@ -208,7 +208,7 @@ Ridge can get a minimum RMSE = 0.0147
 Training accuracy: 0.437
 _(need to insert pictures here)_
 
-#Optimized Approach: group features by attributes and model stacking
+# Optimized Approach: group features by attributes and model stacking
 **Features analysis by attributes**
 
 
