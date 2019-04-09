@@ -1,4 +1,4 @@
-                              # Welcome to the SI699_hotel_price_prediction wiki
+# Welcome to the SI699_hotel_price_prediction wiki
 
 # Project Description
 # Initial phase 
@@ -38,7 +38,7 @@ Listing (ratings, reviews, etc.)
 Limitation of Airbnb data:
 Huge dataset  → need to narrow down the scope ourselves (e.g: selecting several cities to study)
 
-# Methodology
+# General Methodology
 Historical data analysis
 Main factors identification
 Hotel facilities
@@ -55,7 +55,7 @@ RMSE
 RSS
 
 
- Collaborative filteringapproaches build a model from a user's past behaviour (items previously purchased or selected and/or numerical ratings given to those items) as well as similar decisions made by other users. This model is then used to predict items (or ratings for items) that the user may have an interest in.[8] Content-based filtering approaches utilize a series of discrete characteristics of an item in order to recommend additional items with similar properties.[9] These approaches are often combined (see Hybrid Recommender Systems).
+ Collaborative filtering approaches build a model from a user's past behavior (items previously purchased or selected and/or numerical ratings given to those items) as well as similar decisions made by other users. This model is then used to predict items (or ratings for items) that the user may have an interest in.[8] Content-based filtering approaches utilize a series of discrete characteristics of an item in order to recommend additional items with similar properties.[9] These approaches are often combined (see Hybrid Recommender Systems).
 
 Root Mean Square Error (RMSE) is the standard deviation of the residuals (prediction errors).
 
@@ -110,7 +110,7 @@ Predict price based on room and date is more feasible
 
 So we decide to use **Expedia dataset**
 
-# **1st** round: Evaluation pipeline setup 
+# Initial Approach: group features by type and single modeling 
 **Data Split**
 1. Separate dataset manually (0.64：0.16： 0.2)
 2. Separate dataset using time series cross-validation
@@ -208,7 +208,7 @@ Ridge can get a minimum RMSE = 0.0147
 Training accuracy: 0.437
 _(need to insert pictures here)_
 
-# **2nd** round: Evaluation pipeline setup 
+#Optimized Approach: group features by attributes and model stacking
 **Features analysis by attributes**
 
 
