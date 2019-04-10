@@ -246,7 +246,7 @@ Using prediction results from the previous two models as new features, and fit a
 
 
 # Weekly progress
-
+Please refer the detail information about our project weekly progress update. [https://github.com/yuanlii/SI699_hotel_price_prediction/tree/master/weeklyslides](Weekly Update)
 
 # Conclusion and future work
 
