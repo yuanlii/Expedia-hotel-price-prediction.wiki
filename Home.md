@@ -210,6 +210,8 @@ _(need to insert pictures here)_
 
 # Optimized Approach: group features by attributes and model stacking
 **Features analysis by attributes**
+All features overview
+![all features structure](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/features_structure.jpg)
 
 
 
