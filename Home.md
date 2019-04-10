@@ -213,15 +213,20 @@ _(need to insert pictures here)_
 All features overview
 ![all features structure](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/features_structure.jpg)
 
+Since the features of competitors have more than 50% NA items, we decide to focus on the features on property, time and time interact property. 
+There are some features analysis:
+![site_id](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/site_id.png)
+![country_id](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/country_id.png)
+![city_id](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/city_id.png)
+![prop_id](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/prop_id.png)
+![time_aggregate](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/aggregate_time.png)
+![price_time](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/price_day.png)
 
+**The pipeline structure changes to **
+![pipeline_update](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/pipeline_update.png)
 
-# Data analysis
+## Property features modeling
 
-# Training and test datasets separation
-
-# Baselines analysis
-
-# Combined modeling
 
 # Weekly progress
 
