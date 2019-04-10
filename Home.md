@@ -226,11 +226,30 @@ There are some features analysis:
 ![pipeline_update](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/pipeline_update.png)
 
 ## Property features modeling
+For categorical features, change id to popularity. Then aggregate data by day. Select a specific prop_id to do modeling.
+* prop_id: 116942
+* 242 items
+* High correlated features:saturday_bool, length_of_stay, booking_window, historical_price, location_score
+
+### Modeling result of property features
+![modeling result prop](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/modelingresult.png)
+
+### Modeling result of time features
+* model 1: ARIMA time series model
+  - train RMSE: 68.994 - test RMSE: 52.177
+* model 2: linear regression model with extracted time-related features: "month","quarter","day"
+  - train RMSE: 60..50 - test RMSE: 55.71
+* stacking model 1 and model 2
+Using prediction results from the previous two models as new features, and fit a second-layer regression model
+![timestacking](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/timemodelstacking.png)
+
 
 
 # Weekly progress
 
+
 # Conclusion and future work
+
 
 # Literature Review
 1. Airbnb room rate prediction
