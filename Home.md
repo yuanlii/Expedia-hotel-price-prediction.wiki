@@ -1,6 +1,8 @@
 # Welcome to the SI699_hotel_price_prediction wiki
 
 # Project Description
+The initiatives of this project is to build a hotel room rate prediction system, which can return the predicted price of a day when feeding into a property. Since we are using the Expedia dataset with anonymous processing, we cannot tell the exact name of a property except for its id. Therefore, the structure of the prediction system would be feeding into a property id, and output the room rate of the property by day specifically. 
+
 # Initial phase 
 What factors impact the room rate?
 How can customers know if they overpay?
