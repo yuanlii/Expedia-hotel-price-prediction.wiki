@@ -245,8 +245,6 @@ For categorical features, change id to popularity. Then aggregate data by day. S
 Using prediction results from the previous two models as new features, and fit a second-layer regression model
 ![timestacking](https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/timemodelstacking.png)
 
-
-
 # Weekly progress
 Please refer the detail information about our project weekly progress update.
 [Weekly Update](https://github.com/yuanlii/SI699_hotel_price_prediction/tree/master/weeklyslides)
@@ -254,6 +252,7 @@ Please refer the detail information about our project weekly progress update.
 # Conclusion and future work
 
 So far we have applied the two-layer modeling that we designed to predict daily room rates for one property (prop_id = 116942). We picked this property since it shows the largest number of records in our sampled data. The RMSE results for prediction on this property as below:
+![concat_time_prop]
 (https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/concat_time_prop.png)
 
 
