@@ -260,6 +260,7 @@ Work Ongoing:
 * Set property selection threshold: 75 percentile popularity, get the corresponding popularity value = 234
 * Select all property id by using the threshold
 * Tuning model by iterating all qualified property id dataset to get optimized performance 
+
 Future work:
 * Remove outliers: set price threshold =  >$10 and <$100,000
 * Parameter tuning for algorithms
