@@ -251,9 +251,19 @@ Please refer the detail information about our project weekly progress update.
 
 # Conclusion and future work
 
+
 So far we have applied the two-layer modeling that we designed to predict daily room rates for one property (prop_id = 116942). We picked this property since it shows the largest number of records in our sampled data. The RMSE results for prediction on this property as below:
 [[https://github.com/yuanlii/SI699_hotel_price_prediction/blob/master/pictures/concat_time_prop.png]]
 
+Work Ongoing:
+* Using cross validation to avoid overfitting (K = 5)
+* Set property selection threshold: 75 percentile popularity, get the corresponding popularity value = 234
+* Select all property id by using the threshold
+* Tuning model by iterating all qualified property id dataset to get optimized performance 
+Future work:
+* Remove outliers: set price threshold =  >$10 and <$100,000
+* Parameter tuning for algorithms
+* More feature engineering (e.g. the impact of competitors)
 
 # Literature Review
 1. Airbnb room rate prediction
